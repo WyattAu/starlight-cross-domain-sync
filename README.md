@@ -2,7 +2,7 @@
 
 Starlight plugin to synchronize the dark/light theme preference across subdomains via cookies and BroadcastChannel.
 
-Starlight stores the theme in `localStorage`, which is origin-scoped — visiting `docs.example.com` and `blog.example.com` gives each its own theme. This plugin injects a small head script that mirrors the theme preference into a cookie shared across your subdomains and keeps open tabs in sync with `BroadcastChannel`.
+Starlight stores the theme in `localStorage`, which is origin-scoped; visiting `docs.example.com` and `blog.example.com` gives each its own theme. This plugin injects a small head script that mirrors the theme preference into a cookie shared across your subdomains and keeps open tabs in sync with `BroadcastChannel`.
 
 ## How it works
 
@@ -37,13 +37,13 @@ export default defineConfig({
 The cookie is set with `Domain=example.com`, so every subdomain of `example.com` shares the theme. The `domain` option is required.
 
 > `starlightCrossDomainSync()` is an Astro integration, so it belongs in the top-level
-> `integrations` array — not inside `starlight({ plugins: [...] })`.
+> `integrations` array; not inside `starlight({ plugins: [...] })`.
 
 ## Configuration options
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `domain` | `string` | — (required) | Registrable domain shared by your subdomains |
+| `domain` | `string` |; (required) | Registrable domain shared by your subdomains |
 | `cookieName` | `string` | `starlight-theme` | Cookie used to mirror the theme |
 | `cookieMaxAge` | `number` | `31536000` (1 year) | Cookie max age in seconds |
 | `storageKey` | `string` | `starlight.theme` | `localStorage` key to keep in sync |
